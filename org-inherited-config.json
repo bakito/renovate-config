@@ -6,6 +6,8 @@
     ":enableVulnerabilityAlerts",
     "helpers:pinGitHubActionDigests",
     ":dependencyDashboard",
+    "customManagers:githubActionsVersions",
+    "customManagers:makefileVersions"
   ],
   "semanticCommitType": "chore",
   "commitMessageLowerCase": "auto",
