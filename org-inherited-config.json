@@ -207,6 +207,32 @@
         "replacement"
       ],
       "enabled": false
+    },
+    {
+      "description": "Renovate's OSV check ignores stdlib CVEs for the go directive, so always take Go patch releases without delay",
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchDepTypes": [
+        "golang"
+      ],
+      "rangeStrategy": "bump",
+      "separateMinorPatch": true,
+      "minimumReleaseAge": null
+    },
+    {
+      "description": "Minor and major Go versions are updated manually",
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchDepTypes": [
+        "golang"
+      ],
+      "matchUpdateTypes": [
+        "major",
+        "minor"
+      ],
+      "enabled": false
     }
   ]
 }
