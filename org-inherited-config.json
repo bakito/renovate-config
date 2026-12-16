@@ -233,6 +233,40 @@
         "minor"
       ],
       "enabled": false
+    },
+    {
+      "description": "Keep the e2e matrix on the latest n Kubernetes minors in a single PR",
+      "matchDatasources": [
+        "custom.kind-node"
+      ],
+      "groupName": "e2e-kubernetes-versions"
+    }
+  ],
+  "customDatasources": {
+    "kind-node": {
+      "description": "Stable kindest/node tags, prefixed with how many minors they are behind the newest (latest-0/v1.37.0, latest-1/v1.36.4, ...)",
+      "defaultRegistryUrlTemplate": "https://hub.docker.com/v2/repositories/kindest/node/tags?page_size=100&ordering=last_updated",
+      "format": "json",
+      "transformTemplates": [
+        "($tags := results.name[$match($, /^v1\\.\\d+\\.\\d+$/)]; $minor := function($t) { $number($split($t, '.')[1]) }; $minors := $distinct($map($tags, function($t) { $minor($t) })); {'releases': [$map($tags, function($t) { {'version': 'latest-' & $count($filter($minors, function($m) { $m > $minor($t) })) & '/' & $t} })]})"
+      ]
+    }
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Update the Kubernetes versions of the e2e matrix, each pinned to its offset from the newest minor",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/e2e\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "'(?<currentValue>v[^']+)' # renovate: kind-node (?<offset>latest-\\d+)"
+      ],
+      "depNameTemplate": "kindest/node {{{offset}}}",
+      "packageNameTemplate": "kindest/node",
+      "datasourceTemplate": "custom.kind-node",
+      "extractVersionTemplate": "^{{{offset}}}/(?<version>.+)$",
+      "versioningTemplate": "docker"
     }
   ]
 }
