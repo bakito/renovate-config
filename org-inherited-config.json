@@ -244,11 +244,11 @@
   ],
   "customDatasources": {
     "kind-node": {
-      "description": "Stable kindest/node tags, prefixed with how many minors they are behind the newest (latest-0/v1.37.0, latest-1/v1.36.4, ...)",
+      "description": "Stable kindest/node tags, prefixed with how many minors they are behind the newest (latest-0/v1.37.0, latest-1/v1.36.4, ...), with the push date as release timestamp for minimumReleaseAge",
       "defaultRegistryUrlTemplate": "https://hub.docker.com/v2/repositories/kindest/node/tags?page_size=100&ordering=last_updated",
       "format": "json",
       "transformTemplates": [
-        "($tags := results.name[$match($, /^v1\\.\\d+\\.\\d+$/)]; $minor := function($t) { $number($split($t, '.')[1]) }; $minors := $distinct($map($tags, function($t) { $minor($t) })); {'releases': [$map($tags, function($t) { {'version': 'latest-' & $count($filter($minors, function($m) { $m > $minor($t) })) & '/' & $t} })]})"
+        "($tags := results[$match(name, /^v1\\.\\d+\\.\\d+$/)]; $minor := function($t) { $number($split($t.name, '.')[1]) }; $minors := $distinct($map($tags, function($t) { $minor($t) })); {'releases': [$map($tags, function($t) { {'version': 'latest-' & $count($filter($minors, function($m) { $m > $minor($t) })) & '/' & $t.name, 'releaseTimestamp': $t.tag_last_pushed} })]})"
       ]
     }
   },
