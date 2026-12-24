@@ -63,6 +63,21 @@
       "enabled": false
     },
     {
+      "description": "These indirect modules must match what the direct k8s.io modules were built against (e.g. the structured-merge-diff major), so they only move together with a k8s.io update",
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchDepTypes": [
+        "indirect"
+      ],
+      "matchPackageNames": [
+        "k8s.io/kube-openapi",
+        "sigs.k8s.io/kustomize/**",
+        "sigs.k8s.io/structured-merge-diff/**"
+      ],
+      "enabled": false
+    },
+    {
       "matchPackageNames": [
         "k8s.io/**"
       ],
