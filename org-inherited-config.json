@@ -203,10 +203,15 @@
       "matchManagers": [
         "gomod",
         "dockerfile",
-        "docker-compose",
         "custom.regex"
       ],
       "minimumReleaseAge": "14 days"
+    },
+    {
+      "matchManagers": [
+        "docker-compose"
+      ],
+      "minimumReleaseAge": "4 days"
     },
     {
       "description": "Renovate's OSV check ignores stdlib CVEs for the go directive, so always take Go patch releases without delay",
