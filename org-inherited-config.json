@@ -27,6 +27,16 @@
     "gomodTidy",
     "gomodUpdateImportPaths"
   ],
+  "npm": {
+    "lockFileMaintenance": {
+      "enabled": true
+    }
+  },
+  "devbox": {
+    "lockFileMaintenance": {
+      "enabled": true
+    }
+  },
   "packageRules": [
     {
       "matchManagers": [
