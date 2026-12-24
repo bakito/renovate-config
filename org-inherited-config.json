@@ -39,14 +39,28 @@
   },
   "packageRules": [
     {
+      "description": "Update indirect Go modules in a single grouped PR",
       "matchManagers": [
         "gomod"
       ],
       "matchDepTypes": [
         "indirect"
       ],
-      "enabled": false,
+      "enabled": true,
       "groupName": "Indirect Go dependencies"
+    },
+    {
+      "description": "A new major of an indirect Go module is a different module path and cannot be adopted from here",
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchDepTypes": [
+        "indirect"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
     },
     {
       "matchPackageNames": [
@@ -188,35 +202,6 @@
         "custom.regex"
       ],
       "minimumReleaseAge": "14 days"
-    },
-    {
-      "matchManagers": [
-        "gomod"
-      ],
-      "matchDepTypes": [
-        "indirect"
-      ],
-      "enabled": true
-    },
-    {
-      "matchManagers": [
-        "gomod"
-      ],
-      "matchDepTypes": [
-        "indirect"
-      ],
-      "matchUpdateTypes": [
-        "major",
-        "minor",
-        "patch",
-        "pin",
-        "digest",
-        "pinDigest",
-        "lockFileMaintenance",
-        "rollback",
-        "replacement"
-      ],
-      "enabled": false
     },
     {
       "description": "Renovate's OSV check ignores stdlib CVEs for the go directive, so always take Go patch releases without delay",
